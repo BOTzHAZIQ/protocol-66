@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090D16" />
+  <meta name="description" content="Protocol 66 — Penjejak habit, workout, dan disiplin 66 hari (66-Day Comeback Engine) tanpa sebarang paywall." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Protocol 66" />
+
+  <title>Protocol 66 — 66-Day Comeback Engine</title>
+
+  <!-- PWA Manifest & SVG Icon -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+
+  <!-- Inter Font (Graceful offline fallback in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#090D16',
+            surface: '#111827',
+            electric: '#3B82F6',
+            cyanGlow: '#38BDF8'
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="text-slate-50 antialiased selection:bg-blue-500/30 selection:text-sky-200">
+  <!-- Sticky Header -->
+  <header class="glass-nav sticky top-0 z-30 border-b">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="./assets/icon.svg" alt="Protocol 66 Logo" class="w-9 h-9 rounded-xl shadow-[0_0_16px_-4px_rgba(59,130,246,0.6)] shrink-0" />
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-50 leading-none truncate">
+            Protocol <span class="text-sky-400">66</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 font-medium mt-0.5 truncate">66-Day Comeback Engine</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-slate-900/70 p-1 rounded-2xl border border-slate-800" aria-label="Navigasi utama desktop">
+        <button type="button" data-nav-tab="today" data-nav-variant="desktop">Today</button>
+        <button type="button" data-nav-tab="progress" data-nav-variant="desktop">Progress</button>
+        <button type="button" data-nav-tab="settings" data-nav-variant="desktop">Settings</button>
+      </nav>
+
+      <!-- Live Day Counter Pill -->
+      <div class="shrink-0">
+        <span id="header-day-pill" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-900/90 text-sky-300 border border-slate-700/80">
+          Day 1 / 66
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="max-w-3xl mx-auto px-4 pt-5 pb-28 md:pb-12" aria-live="polite"></main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="glass-nav md:hidden fixed bottom-0 inset-x-0 z-30 border-t pb-safe" aria-label="Navigasi bawah mudah alih">
+    <div class="max-w-md mx-auto px-3 pt-1.5 grid grid-cols-3 gap-1">
+      <button type="button" data-nav-tab="today" data-nav-variant="mobile">
+        <span data-active-indicator class="w-6 h-0.5 rounded-full bg-sky-400 mb-0.5 transition-opacity opacity-100"></span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span class="text-[11px] font-semibold">Today</span>
+      </button>
+
+      <button type="button" data-nav-tab="progress" data-nav-variant="mobile">
+        <span data-active-indicator class="w-6 h-0.5 rounded-full bg-sky-400 mb-0.5 transition-opacity opacity-0"></span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span class="text-[11px] font-semibold">Progress</span>
+      </button>
+
+      <button type="button" data-nav-tab="settings" data-nav-variant="mobile">
+        <span data-active-indicator class="w-6 h-0.5 rounded-full bg-sky-400 mb-0.5 transition-opacity opacity-0"></span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="text-[11px] font-semibold">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal 1: Add / Edit Habit -->
+  <div id="habit-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+    <div class="modal-content glass-card w-full max-w-md rounded-3xl p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3.5 border-b border-slate-800">
+        <h2 id="habit-modal-title" class="text-base sm:text-lg font-bold text-slate-50">Tambah Habit Baru</h2>
+        <button type="button" data-close-modal="habit-modal" aria-label="Tutup modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="habit-form" class="mt-4 space-y-4">
+        <div>
+          <label for="habit-title-input" class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Habit / Workout</label>
+          <input
+            id="habit-title-input"
+            type="text"
+            required
+            maxlength="70"
+            placeholder="cth: Larian Pagi atau Deep Work"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+          />
+        </div>
+
+        <div>
+          <label for="habit-category-input" class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori</label>
+          <select
+            id="habit-category-input"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-slate-50 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+          >
+            <option value="Workout">Workout</option>
+            <option value="Disiplin">Disiplin</option>
+            <option value="Fokus">Fokus</option>
+            <option value="Kesihatan">Kesihatan</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="habit-target-input" class="block text-xs font-semibold text-slate-300 mb-1.5">Sasaran Ringkas (Pilihan)</label>
+          <input
+            id="habit-target-input"
+            type="text"
+            maxlength="80"
+            placeholder="cth: 5km Run, 45m Coding, 3L Air"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+          />
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            id="habit-modal-delete-btn"
+            class="hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 transition-colors"
+          >
+            Padam
+          </button>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              data-close-modal="habit-modal"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition-colors"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="btn-electric px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold"
+            >
+              <span id="habit-submit-label">Simpan Habit</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: 66-Day Heatmap Day Detail -->
+  <div id="day-detail-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Ringkasan habit harian">
+    <div class="modal-content glass-card w-full max-w-md rounded-3xl p-5 sm:p-6">
+      <div id="day-detail-body"></div>
+      <div class="mt-4 pt-3 border-t border-slate-800 flex justify-end">
+        <button
+          type="button"
+          data-close-modal="day-detail-modal"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition-colors"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Reset Challenge Confirmation -->
+  <div id="reset-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-content glass-card w-full max-w-md rounded-3xl p-5 sm:p-6 border-rose-500/35">
+      <div class="flex items-center gap-3 pb-3.5 border-b border-slate-800">
+        <div class="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-500/35 text-rose-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div>
+          <h2 id="reset-modal-title" class="text-base font-bold text-slate-50">Sahkan Mula Semula Cabaran?</h2>
+          <p class="text-xs text-slate-400">Tindakan ini tidak boleh dibatalkan.</p>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 mt-4 leading-relaxed">
+        Semua sejarah log harian, streak, hari sempurna, dan XP terkumpul akan dipadam. Tarikh mula cabaran akan ditetapkan semula ke <strong class="text-sky-300">hari ini (Day 1 / 66)</strong>.
+      </p>
+
+      <label class="mt-4 flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+        <input id="reset-restore-defaults" type="checkbox" class="w-4 h-4 rounded border-slate-600 bg-slate-900 accent-blue-500" />
+        <span>Juga pulihkan 4 contoh habit permulaan</span>
+      </label>
+
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          data-close-modal="reset-modal"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition-colors"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirm-reset-btn"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/25 transition-colors"
+        >
+          Ya, Mula Semula Day 1
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Container -->
+  <div id="toast-container" class="pointer-events-none fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 w-max max-w-[92vw]"></div>
+
+  <!-- Modular ES6 Application Entry -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Protocol 66 — Midnight Electric Blue Design System
+   ========================================================================== */
+
+:root {
+  --bg-main: #090D16;
+  --bg-card: rgba(17, 24, 39, 0.84);
+  --bg-card-solid: #111827;
+  --border-subtle: #1E293B;
+  --border-glow: rgba(59, 130, 246, 0.45);
+  --accent-blue: #3B82F6;
+  --accent-cyan: #38BDF8;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -12%, rgba(59, 130, 246, 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 92% 14%, rgba(56, 189, 248, 0.08), transparent 65%),
+    linear-gradient(rgba(30, 41, 59, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 41, 59, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090D16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B82F6;
+}
+
+/* Glassmorphism Surfaces */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 32px -16px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow:
+    0 16px 36px -14px rgba(0, 0, 0, 0.85),
+    0 0 24px -10px rgba(59, 130, 246, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-nav {
+  background: rgba(9, 13, 22, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(30, 41, 59, 0.9);
+}
+
+/* Electric Blue Glow Helpers */
+.glow-blue {
+  box-shadow: 0 0 22px -4px rgba(59, 130, 246, 0.55);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 18px -4px rgba(56, 189, 248, 0.5);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.42);
+}
+
+/* Primary Electric Button */
+.btn-electric {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  color: #F8FAFC;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.6);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-electric:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px -4px rgba(56, 189, 248, 0.55);
+}
+
+.btn-electric:active {
+  transform: scale(0.97);
+}
+
+/* Circular Progress Ring Animation */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Habit Item Interactions */
+.habit-item {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.22s ease,
+    transform 0.16s ease,
+    box-shadow 0.22s ease;
+}
+
+.habit-item.is-completed {
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.92) 0%, rgba(15, 32, 56, 0.72) 100%);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.habit-check-btn {
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.habit-item.is-completed .habit-check-btn {
+  background: linear-gradient(135deg, #38BDF8 0%, #3B82F6 100%);
+  border-color: #38BDF8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+
+.habit-check-pop {
+  animation: checkPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.84); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* Heatmap Tiles (4 Intensity Levels of Electric Blue) */
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+@media (min-width: 520px) {
+  .heatmap-grid {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+.heatmap-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.55rem;
+  border: 1px solid #1E293B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.heatmap-cell:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: #38BDF8;
+  z-index: 2;
+}
+
+.heatmap-cell:active {
+  transform: scale(0.95);
+}
+
+.heatmap-lvl-0 {
+  background-color: #0F172A;
+  color: #64748B;
+}
+
+.heatmap-lvl-1 {
+  background-color: rgba(30, 58, 138, 0.68);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #BFDBFE;
+}
+
+.heatmap-lvl-2 {
+  background-color: rgba(37, 99, 235, 0.85);
+  border-color: rgba(59, 130, 246, 0.75);
+  color: #EFF6FF;
+}
+
+.heatmap-lvl-3 {
+  background: linear-gradient(135deg, #38BDF8 0%, #3B82F6 100%);
+  border-color: rgba(125, 211, 252, 0.9);
+  color: #090D16;
+  font-weight: 700;
+  box-shadow: 0 0 14px -2px rgba(56, 189, 248, 0.55);
+}
+
+.heatmap-cell.is-future {
+  background-color: rgba(15, 23, 42, 0.45);
+  border-style: dashed;
+  border-color: rgba(30, 41, 59, 0.7);
+  color: #475569;
+}
+
+.heatmap-cell.is-today {
+  outline: 2px solid #38BDF8;
+  outline-offset: 2px;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+}
+
+/* Tab Panel Fade Animation */
+.tab-panel {
+  animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal Backdrop & Dialog Animation */
+.modal-backdrop {
+  background: rgba(5, 8, 17, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.18s ease;
+}
+
+.modal-content {
+  animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Toast Notification */
+.toast-enter {
+  animation: toastSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Toggle Switch */
+.toggle-track {
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.toggle-thumb {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* SVG Weekly Chart Bar Animation */
+.chart-bar-rect {
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.chart-bar-rect:hover {
+  filter: brightness(1.18);
+}
+
+/* Hide horizontal scrollbar on category pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area bottom padding for mobile PWA */
+.pb-safe {
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}

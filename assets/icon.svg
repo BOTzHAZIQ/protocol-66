@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="electricGrad" x1="96" y1="84" x2="416" y2="428" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="accentGlow" x1="128" y1="128" x2="384" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base rounded square -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="484" height="484" rx="100" stroke="#1E293B" stroke-width="6"/>
+
+  <!-- Subtle radial ambient aura -->
+  <circle cx="256" cy="256" r="184" fill="url(#accentGlow)"/>
+
+  <!-- Geometric outer hexagonal shield -->
+  <polygon
+    points="256,56 426,154 426,358 256,456 86,358 86,154"
+    fill="#0B1220"
+    stroke="#1E293B"
+    stroke-width="8"
+  />
+
+  <!-- Electric progress arc overlay (representing 66-day cycle) -->
+  <path
+    d="M256 68 L414 159 L414 353 L256 444 L98 353 L98 188"
+    stroke="url(#electricGrad)"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#glow)"
+  />
+
+  <!-- Geometric '66' emblem built with crisp architectural strokes -->
+  <g filter="url(#glow)">
+    <!-- Left 6 -->
+    <path
+      d="M226 176 H178 L152 216 V314 L178 336 H224 L244 314 V264 L224 244 H158"
+      stroke="url(#electricGrad)"
+      stroke-width="24"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Right 6 -->
+    <path
+      d="M350 176 H302 L276 216 V314 L302 336 H348 L368 314 V264 L348 244 H282"
+      stroke="#F8FAFC"
+      stroke-width="24"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- Top kinetic spark diamond -->
+  <polygon points="256,102 270,124 256,146 242,124" fill="#38BDF8"/>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "name": "Protocol 66 — 66-Day Comeback Engine",
+  "short_name": "Protocol 66",
+  "description": "Free, offline-first 66-day habit, workout, and discipline tracker with consistency benchmarking, XP ranks, and strict accountability mode.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "categories": ["productivity", "health", "fitness", "lifestyle"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
